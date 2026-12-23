@@ -1,0 +1,151 @@
+.movieRow {
+    color: white;
+    margin-left: 30px;
+    margin-top: 20px;
+}
+
+.movieRow h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.movieRow__posters {
+    display: flex;
+    overflow-x: scroll;
+    overflow-y: hidden;
+    padding: 10px 0;
+    gap: 10px;
+}
+
+.movieRow__posters::-webkit-scrollbar {
+    display: none;
+}
+
+.movieRow__poster {
+    width: 180px;
+    max-height: 270px;
+    object-fit: cover;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    opacity: 0.85;
+}
+
+ .movieRow__poster:hover {
+     transform: scale(1.08);
+     opacity: 1;
+ }
+
+@media (max-width: 600px) {
+    .movieRow {
+        margin-left: 15px;
+    }
+
+    .movieRow__poster {
+        width: 120px;
+        max-height: 180px;
+    }
+}
+@media (max-width: 768px) {
+    .movieRow h2 {
+        font-size: 18px;
+    }
+
+    .movieRow__poster {
+        width: 140px;
+        max-height: 210px;
+    }
+}
+
+@media (max-width: 480px) {
+    .movieRow {
+        margin-left: 12px;
+    }
+
+    .movieRow h2 {
+        font-size: 16px;
+    }
+
+    .movieRow__posters {
+        gap: 8px;
+    }
+
+    .movieRow__poster {
+        width: 110px;
+        max-height: 165px;
+    }
+}
+.movieRow__item {
+    min-width: 180px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.movieRow__item:hover {
+    transform: scale(1.08);
+}
+
+.movieRow__item:hover .movieRow__poster {
+    opacity: 1;
+}
+
+.movieRow__name {
+    color: white;
+    font-size: 13px;
+    margin-top: 8px;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.movieRow__item:hover .movieRow__name {
+    opacity: 1;
+}
+
+@media (max-width: 600px) {
+    .movieRow__item {
+        min-width: 120px;
+    }
+
+    .movieRow__name {
+        font-size: 11px;
+    }
+}
+.movieRow__favorite {
+    width: 100%;
+    margin-top: 8px;
+    padding: 9px;
+    background: #333;
+    color: white;
+    border: 1px solid #777;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.movieRow__favorite:hover {
+    background: #e50914;
+    border-color: #e50914;
+}
+
+.movieRow__message {
+    color: #46d369;
+    margin-bottom: 12px;
+}
+.movieRow__watchlist {
+    width: 100%;
+    margin-top: 8px;
+    padding: 9px;
+    background: #444;
+    color: white;
+    border: 1px solid #777;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.movieRow__watchlist:hover {
+    background: #e50914;
+    border-color: #e50914;
+}

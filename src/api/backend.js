@@ -1,5 +1,5 @@
 
-const API_URL = "https://netflix-rnetflix-backend-apieact.onrender.com";
+const API_URL = "https://netflix-rnetflix-backend-apieact.onrender.com/api";
 
 // Reusable API request function
 async function apiRequest(endpoint, options = {}) {
@@ -16,6 +16,12 @@ async function apiRequest(endpoint, options = {}) {
     headers
   });
 
+  const contentType = response.headers.get("content-type");
+
+  if (!contentType || !contentType.includes("application/json")) {
+    throw new Error("Backend returned an invalid response. Check the API URL and backend routes.");
+  }
+
   const data = await response.json();
 
   if (!response.ok) {
@@ -26,13 +32,15 @@ async function apiRequest(endpoint, options = {}) {
 }
 
 // Authentication
- export async function registerUser(userData) {
+export async function registerUser(userData) {
   const data = await apiRequest("/auth/register", {
     method: "POST",
     body: JSON.stringify(userData)
   });
 
-  localStorage.setItem("netflix_token", data.token);
+  if (data.token) {
+    localStorage.setItem("netflix_token", data.token);
+  }
 
   return data;
 }
@@ -43,7 +51,9 @@ export async function loginUser(credentials) {
     body: JSON.stringify(credentials)
   });
 
-  localStorage.setItem("netflix_token", data.token);
+  if (data.token) {
+    localStorage.setItem("netflix_token", data.token);
+  }
 
   return data;
 }
